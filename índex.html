@@ -1,0 +1,651 @@
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Open+Sans:wght@400;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --carbon: #1A1A1A;
+    --neon: #CCFF00;
+    --blue: #007AFF;
+    --metal: #8E8E93;
+    --white: #F5F5F5;
+    --card-bg: #242424;
+    --border: #333;
+  }
+
+  #ebook-root {
+    font-family: 'Open Sans', sans-serif;
+    background: var(--carbon);
+    color: var(--white);
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    min-height: 700px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 24px;
+    box-shadow: 0 0 60px rgba(204,255,0,0.15);
+  }
+
+  .slide { display: none; flex-direction: column; min-height: 700px; padding: 0; animation: fadeIn 0.4s ease; }
+  .slide.active { display: flex; }
+  @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+  .slide-inner { flex: 1; padding: 36px 28px 100px; display: flex; flex-direction: column; }
+
+  .tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--neon);
+    background: rgba(204,255,0,0.08);
+    border: 1px solid rgba(204,255,0,0.3);
+    border-radius: 4px;
+    padding: 4px 10px;
+    display: inline-block;
+    margin-bottom: 20px;
+  }
+
+  h1.slide-title {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 8px;
+  }
+
+  h1.slide-title .neon { color: var(--neon); }
+  h1.slide-title .blue { color: var(--blue); }
+
+  .subtitle {
+    font-size: 14px;
+    color: var(--metal);
+    margin-bottom: 28px;
+    line-height: 1.5;
+  }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+  }
+
+  .card-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--metal);
+    margin-bottom: 6px;
+  }
+
+  .card-value {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 22px;
+    font-weight: 900;
+    color: var(--white);
+  }
+
+  .card-value.neon { color: var(--neon); }
+  .card-value.red { color: #FF453A; }
+  .card-value.blue { color: var(--blue); }
+
+  .card-desc { font-size: 12px; color: var(--metal); margin-top: 4px; line-height: 1.4; }
+
+  .highlight-box {
+    border-left: 3px solid var(--neon);
+    background: rgba(204,255,0,0.05);
+    border-radius: 0 8px 8px 0;
+    padding: 14px 16px;
+    margin: 16px 0;
+    font-size: 14px;
+    line-height: 1.6;
+    color: var(--white);
+  }
+
+  .highlight-box.blue { border-left-color: var(--blue); background: rgba(0,122,255,0.06); }
+
+  .quote {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--neon);
+    line-height: 1.4;
+    margin: 20px 0;
+    text-align: center;
+  }
+
+  .cta-btn {
+    width: 100%;
+    background: var(--neon);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    padding: 16px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    cursor: pointer;
+    margin-top: 12px;
+  }
+
+  .cta-btn.blue { background: var(--blue); color: #fff; }
+
+  .checklist { list-style: none; margin: 12px 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 13px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    line-height: 1.4;
+    color: var(--white);
+  }
+  .checklist li:last-child { border-bottom: none; }
+  .check-num {
+    background: var(--neon);
+    color: #000;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 11px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 1px;
+  }
+  .check-num.done { background: #3A3A3A; color: var(--metal); text-decoration: line-through; }
+
+  .day-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .day-row:last-child { border-bottom: none; }
+  .day-badge {
+    background: var(--card-bg);
+    border: 1px solid var(--neon);
+    color: var(--neon);
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 900;
+    font-size: 10px;
+    padding: 4px 8px;
+    border-radius: 6px;
+    min-width: 44px;
+    text-align: center;
+  }
+
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 0; }
+
+  .side-card {
+    border-radius: 10px;
+    padding: 14px;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+  .side-card.blue-side { background: rgba(0,122,255,0.12); border: 1px solid rgba(0,122,255,0.3); }
+  .side-card.gray-side { background: rgba(142,142,147,0.12); border: 1px solid rgba(142,142,147,0.3); }
+  .side-card h3 { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 8px; }
+  .side-card.blue-side h3 { color: var(--blue); }
+  .side-card.gray-side h3 { color: var(--metal); }
+
+  .resource-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .resource-item:last-child { border-bottom: none; }
+  .res-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    flex-shrink: 0;
+  }
+  .res-title { font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 13px; color: var(--white); }
+  .res-desc { font-size: 11px; color: var(--metal); margin-top: 2px; }
+
+  .progress-bar {
+    display: flex;
+    gap: 4px;
+    padding: 16px 28px;
+    background: rgba(0,0,0,0.3);
+    position: absolute;
+    bottom: 64px;
+    left: 0; right: 0;
+  }
+  .dot {
+    flex: 1;
+    height: 3px;
+    border-radius: 2px;
+    background: #333;
+    transition: background 0.3s;
+  }
+  .dot.active { background: var(--neon); }
+  .dot.done { background: #555; }
+
+  .nav {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 20px;
+    background: rgba(20,20,20,0.95);
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-btn {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    color: var(--white);
+    border-radius: 8px;
+    padding: 10px 20px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 12px;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+  }
+  .nav-btn:disabled { opacity: 0.3; cursor: default; }
+  .nav-btn.next { background: var(--neon); color: #000; border-color: var(--neon); }
+
+  .slide-counter {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: var(--metal);
+  }
+
+  .speedometer {
+    width: 120px;
+    height: 70px;
+    margin: 0 auto 16px;
+  }
+
+  .cover-visual {
+    text-align: center;
+    margin: 20px 0;
+  }
+
+  .bar-chart { margin: 16px 0; }
+  .bar-row { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .bar-label { font-size: 11px; color: var(--metal); width: 60px; text-align: right; flex-shrink: 0; }
+  .bar-track { flex: 1; background: #2A2A2A; border-radius: 4px; overflow: hidden; height: 28px; }
+  .bar-fill { height: 100%; border-radius: 4px; display: flex; align-items: center; padding-left: 10px; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 12px; transition: width 1s ease; }
+
+  .final-phrase {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 18px;
+    font-weight: 900;
+    line-height: 1.4;
+    text-align: center;
+    color: var(--white);
+    margin: 28px 0 20px;
+  }
+  .final-phrase .neon { color: var(--neon); }
+</style>
+
+<div id="ebook-root">
+
+  <div class="slide active" id="slide-0">
+    <div class="slide-inner" style="background: radial-gradient(ellipse at top, #1e2800 0%, #1A1A1A 60%);">
+      <div class="tag">EBook Exclusivo</div>
+      <h1 class="slide-title">OPERA<span class="neon">ÃÃO</span><br>RETOMADA</h1>
+      <p class="subtitle">Do caos dos 4k ao brilho dos 20k.<br>Um plano de aÃ§Ã£o para o seu negÃ³cio automotivo.</p>
+
+      <div class="cover-visual">
+        <svg class="speedometer" viewBox="0 0 120 70" xmlns="http://www.w3.org/2000/svg">
+          <path d="M10 60 A50 50 0 0 1 110 60" stroke="#2A2A2A" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M10 60 A50 50 0 0 1 60 10" stroke="#FF453A" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <path d="M60 10 A50 50 0 0 1 110 60" stroke="#CCFF00" stroke-width="8" fill="none" stroke-linecap="round"/>
+          <circle cx="60" cy="60" r="6" fill="#CCFF00"/>
+          <line x1="60" y1="60" x2="96" y2="28" stroke="#CCFF00" stroke-width="3" stroke-linecap="round"/>
+          <text x="60" y="52" text-anchor="middle" font-family="Montserrat,sans-serif" font-weight="900" font-size="8" fill="#CCFF00">RETOMADA</text>
+        </svg>
+      </div>
+
+      <div class="card" style="margin-top: 8px;">
+        <div class="card-label">VocÃª vai aprender</div>
+        <ul class="checklist">
+          <li><span class="check-num">1</span> DiagnÃ³stico financeiro e operacional</li>
+          <li><span class="check-num">2</span> Layout hÃ­brido estÃ©tica + mecÃ¢nica</li>
+          <li><span class="check-num">3</span> EstratÃ©gia de recuperaÃ§Ã£o de clientes</li>
+          <li><span class="check-num">4</span> Cronograma de 7 dias para o caixa</li>
+        </ul>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 16px; font-size: 13px; font-style: italic;">
+        "A organizaÃ§Ã£o visual Ã© o primeiro passo para a organizaÃ§Ã£o financeira."
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-1">
+    <div class="slide-inner">
+      <div class="tag">Slide 2 Â· DiagnÃ³stico</div>
+      <h1 class="slide-title">O <span class="neon">Check-</span><br>Engine</h1>
+      <p class="subtitle">Onde vocÃª estava. Onde vocÃª estÃ¡. O que mudou.</p>
+
+      <div class="bar-chart">
+        <div class="bar-row">
+          <div class="bar-label">Ontem</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 100%; background: #CCFF00; color: #000;">R$ 20k</div>
+          </div>
+        </div>
+        <div class="bar-row">
+          <div class="bar-label">Hoje</div>
+          <div class="bar-track">
+            <div class="bar-fill" style="width: 20%; background: #FF453A; color: #fff;">R$ 4k</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="quote">"VocÃª nÃ£o perdeu o negÃ³cio.<br>VocÃª perdeu o foco."</div>
+
+      <div class="card">
+        <div class="card-label">O problema real</div>
+        <div class="card-desc" style="font-size: 13px; margin-top: 4px;">A mecÃ¢nica virou uma <strong style="color:#FF453A;">Ã¢ncora</strong> quando deveria ser um <strong style="color: var(--neon);">motor</strong>. Sem separaÃ§Ã£o clara de espaÃ§o, cliente e caixa, o negÃ³cio se mistura e afunda.</div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 12px;">
+        <strong>3 sintomas do caos:</strong><br>
+        Sem saber o custo real por serviÃ§o Â· MecÃ¢nico sem meta Â· EspaÃ§o sujo afasta cliente de estÃ©tica
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-2">
+    <div class="slide-inner">
+      <div class="tag">Slide 3 Â· FinanÃ§as</div>
+      <h1 class="slide-title">FinanÃ§as<br>de <span class="neon">Guerra</span></h1>
+      <p class="subtitle">Seu painel de bordo financeiro. Sem isso, vocÃª estÃ¡ dirigindo no escuro.</p>
+
+      <div class="two-col">
+        <div class="card">
+          <div class="card-label">Custo Fixo Mensal</div>
+          <div class="card-value red">R$ ?</div>
+          <div class="card-desc">Aluguel + luz + Ã¡gua + internet. Anote agora.</div>
+        </div>
+        <div class="card">
+          <div class="card-label">Margem da MecÃ¢nica</div>
+          <div class="card-value red">~20%</div>
+          <div class="card-desc">Isso Ã© pouco. EstÃ©tica chega a 60%+</div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Ponto de EquilÃ­brio</div>
+        <div class="card-value neon">Custo Fixo Ã· Margem</div>
+        <div class="card-desc">Ex: R$3.000 fixo Ã· 0,4 = R$7.500/mÃªs mÃ­nimo para nÃ£o perder dinheiro.</div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 12px; font-size: 13px;">
+        <strong style="color: var(--neon);">AÃ§Ã£o urgente:</strong> Renegocie a comissÃ£o do mecÃ¢nico agora. O espaÃ§o Ã© seu, o risco Ã© seu â a comissÃ£o precisa refletir isso.
+      </div>
+
+      <div class="card" style="margin-top: 8px; border-color: rgba(204,255,0,0.3);">
+        <div class="card-label">Prioridade de ServiÃ§os</div>
+        <ul class="checklist">
+          <li><span class="check-num">1</span> EstÃ©tica premium (alta margem, giro rÃ¡pido)</li>
+          <li><span class="check-num">2</span> MecÃ¢nica leve (troca de Ã³leo, freio)</li>
+          <li><span class="check-num">3</span> MecÃ¢nica pesada (risco alto, baixa margem)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-3">
+    <div class="slide-inner">
+      <div class="tag">Slide 4 Â· Layout</div>
+      <h1 class="slide-title">O Box<br><span class="neon">HÃ­brido</span></h1>
+      <p class="subtitle">A graxa nÃ£o pode tocar o verniz. DivisÃ£o clara = cliente que paga.</p>
+
+      <div class="two-col" style="margin: 20px 0;">
+        <div class="side-card blue-side">
+          <h3>Lado A Â· EstÃ©tica</h3>
+          <ul style="list-style: none; font-size: 12px; color: #ccc;">
+            <li style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">â¦ Piso limpo e seco</li>
+            <li style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">â¦ IluminaÃ§Ã£o LED fria</li>
+            <li style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">â¦ Produtos organizados</li>
+            <li style="padding: 4px 0;">â¦ Sem barulho de ferramentas</li>
+          </ul>
+        </div>
+        <div class="side-card gray-side">
+          <h3>Lado B Â· MecÃ¢nica</h3>
+          <ul style="list-style: none; font-size: 12px; color: #ccc;">
+            <li style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">â Ferramentas numeradas</li>
+            <li style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">â Caixa de ferramentas travada</li>
+            <li style="padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.08);">â Descarte correto de Ã³leo</li>
+            <li style="padding: 4px 0;">â Uniforme diferenciado</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-label">Por que isso importa?</div>
+        <div class="card-desc" style="font-size: 13px; margin-top: 4px;">Se o cliente de estÃ©tica vÃª um carro sujo ou ouve barulho de marreta, ele <strong style="color:#FF453A;">nÃ£o paga por brilho</strong>. A percepÃ§Ã£o de valor Ã© construÃ­da antes do serviÃ§o comeÃ§ar.</div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 12px;">
+        <strong>Dica mestre:</strong> Coloque fita adesiva ou divisÃ³ria fÃ­sica no chÃ£o. SinalizaÃ§Ã£o simples transforma a percepÃ§Ã£o do espaÃ§o imediatamente.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-4">
+    <div class="slide-inner">
+      <div class="tag">Slide 5 Â· Vendas</div>
+      <h1 class="slide-title">Motor de<br><span class="neon">Vendas</span></h1>
+      <p class="subtitle">Recupere seus 100 melhores clientes antes de buscar novos.</p>
+
+      <div class="card" style="border-color: rgba(204,255,0,0.3);">
+        <div class="card-label">A Lista de Ouro</div>
+        <ul class="checklist">
+          <li><span class="check-num">1</span> Abra o WhatsApp e filtre as Ãºltimas 100 conversas de clientes</li>
+          <li><span class="check-num">2</span> Identifique quem nÃ£o voltou hÃ¡ mais de 60 dias</li>
+          <li><span class="check-num">3</span> Envie a Oferta de Reabertura personalizada</li>
+        </ul>
+      </div>
+
+      <div class="card" style="margin-top: 4px;">
+        <div class="card-label">Script de Abordagem</div>
+        <div class="card-desc" style="font-size: 13px; margin-top: 6px; font-style: italic; line-height: 1.6; color: var(--white);">
+          "OlÃ¡ [Nome]! Passando pra avisar que renovamos o espaÃ§o aqui. Esta semana estamos com condiÃ§Ã£o especial de reabertura â polimento completo por R$[X]. Agenda aberta quarta e quinta. Interesse?"
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 12px;">
+        <strong>Foco no giro rÃ¡pido:</strong> Priorize serviÃ§os de 1 dia (lavagem premium, polimento, higienizaÃ§Ã£o). Caixa rÃ¡pido = respiraÃ§Ã£o financeira agora.
+      </div>
+
+      <div class="two-col" style="margin-top: 12px;">
+        <div class="card" style="text-align: center;">
+          <div class="card-label">Meta Semana 1</div>
+          <div class="card-value blue" style="font-size: 28px;">10</div>
+          <div class="card-desc">clientes recuperados</div>
+        </div>
+        <div class="card" style="text-align: center;">
+          <div class="card-label">Ticket MÃ©dio</div>
+          <div class="card-value neon" style="font-size: 28px;">R$200</div>
+          <div class="card-desc">= R$2k em 7 dias</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-5">
+    <div class="slide-inner">
+      <div class="tag">Slide 6 Â· Cronograma</div>
+      <h1 class="slide-title"><span class="neon">7 Dias</span><br>de Retomada</h1>
+      <p class="subtitle">Cada dia conta. Execute sem desvio.</p>
+
+      <div class="card" style="padding: 12px 16px;">
+        <div class="day-row">
+          <div class="day-badge">DIA 1</div>
+          <div style="font-size: 13px; color: var(--white);">Limpeza profunda e setorizaÃ§Ã£o do box</div>
+        </div>
+        <div class="day-row">
+          <div class="day-badge">DIA 2</div>
+          <div style="font-size: 13px; color: var(--white);">ReuniÃ£o de alinhamento + nova comissÃ£o</div>
+        </div>
+        <div class="day-row">
+          <div class="day-badge">DIA 3</div>
+          <div style="font-size: 13px; color: var(--white);">Campanha WhatsApp â Lista de Ouro</div>
+        </div>
+        <div class="day-row">
+          <div class="day-badge">DIA 4</div>
+          <div style="font-size: 13px; color: var(--white);">Primeiros atendimentos + foto do antes/depois</div>
+        </div>
+        <div class="day-row">
+          <div class="day-badge">DIA 5</div>
+          <div style="font-size: 13px; color: var(--white);">Stories com resultado + nova rodada de contatos</div>
+        </div>
+        <div class="day-row">
+          <div class="day-badge">DIA 6</div>
+          <div style="font-size: 13px; color: var(--white);">Fechar semana com mÃ­nimo de 8 atendimentos</div>
+        </div>
+        <div class="day-row" style="border-bottom: none;">
+          <div class="day-badge" style="border-color: var(--neon); color: var(--neon); background: rgba(204,255,0,0.08);">DIA 7</div>
+          <div style="font-size: 13px; color: var(--neon); font-weight: 600;">Contar o caixa. Planejar a prÃ³xima semana.</div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 12px; font-size: 13px; font-style: italic;">
+        "Velocidade sem direÃ§Ã£o Ã© acidente. DireÃ§Ã£o sem velocidade Ã© paralisia. VocÃª precisa dos dois."
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-6">
+    <div class="slide-inner">
+      <div class="tag">Slide 7 Â· Biblioteca</div>
+      <h1 class="slide-title">Seu Kit de<br><span class="neon">Estudos</span></h1>
+      <p class="subtitle">NegÃ³cio bom tem dono que aprende todo dia.</p>
+
+      <div class="card" style="padding: 12px 16px;">
+        <div class="resource-item">
+          <div class="res-icon" style="background: rgba(0,122,255,0.15);">ð</div>
+          <div>
+            <div class="res-title">Sebrae Online</div>
+            <div class="res-desc">Curso gratuito: GestÃ£o de Fluxo de Caixa. Separe 2h esta semana.</div>
+          </div>
+        </div>
+        <div class="resource-item">
+          <div class="res-icon" style="background: rgba(255,69,58,0.15);">â¶ï¸</div>
+          <div>
+            <div class="res-title">YouTube Â· Detalhamento Premium</div>
+            <div class="res-desc">Canais: PercepÃ§Ã£o de Valor, precificaÃ§Ã£o de serviÃ§os automotivos</div>
+          </div>
+        </div>
+        <div class="resource-item">
+          <div class="res-icon" style="background: rgba(204,255,0,0.1);">ð</div>
+          <div>
+            <div class="res-title">Livro: A Meta</div>
+            <div class="res-desc">Eliyahu Goldratt. O clÃ¡ssico sobre gestÃ£o de gargalos em qualquer negÃ³cio.</div>
+          </div>
+        </div>
+        <div class="resource-item" style="border-bottom: none;">
+          <div class="res-icon" style="background: rgba(142,142,147,0.1);">ð</div>
+          <div>
+            <div class="res-title">Planilha de Controle</div>
+            <div class="res-desc">Monte sua planilha: entrada diÃ¡ria, custo de produto e margem por serviÃ§o.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="highlight-box" style="margin-top: 12px; font-size: 13px;">
+        <strong>Regra dos 15 min:</strong> Todo dia, antes de dormir, leia ou assista 15 minutos sobre gestÃ£o. Em 30 dias vocÃª nÃ£o serÃ¡ o mesmo dono de negÃ³cio.
+      </div>
+    </div>
+  </div>
+
+  <div class="slide" id="slide-7">
+    <div class="slide-inner" style="justify-content: center; align-items: center; text-align: center; background: radial-gradient(ellipse at center, #1e2800 0%, #1A1A1A 65%);">
+      <div class="tag">ConclusÃ£o</div>
+
+      <svg viewBox="0 0 100 100" width="90" height="90" style="margin: 0 auto 20px;">
+        <circle cx="50" cy="50" r="45" fill="rgba(204,255,0,0.07)" stroke="rgba(204,255,0,0.3)" stroke-width="1"/>
+        <text x="50" y="62" text-anchor="middle" font-size="42" fill="#CCFF00">ð</text>
+      </svg>
+
+      <div class="final-phrase">
+        O tamanho do seu passo<br>nÃ£o importa se a<br><span class="neon">direÃ§Ã£o estiver errada.</span>
+      </div>
+
+      <p style="font-size: 13px; color: var(--metal); margin-bottom: 28px; line-height: 1.6;">
+        Recalcule. Organize. Acelere.<br>VocÃª jÃ¡ tem tudo o que precisa.
+      </p>
+
+      <div class="card" style="text-align: left; width: 100%;">
+        <div class="card-label">PrÃ³ximos passos</div>
+        <ul class="checklist" style="margin-top: 8px;">
+          <li><span class="check-num">â</span> Calcular ponto de equilÃ­brio hoje</li>
+          <li><span class="check-num">â</span> Setar o box amanhÃ£ cedo</li>
+          <li><span class="check-num">â</span> Ativar Lista de Ouro no 3Âº dia</li>
+          <li><span class="check-num">â</span> Contar o caixa no 7Âº dia</li>
+        </ul>
+      </div>
+
+      <button class="cta-btn" style="margin-top: 20px; font-size: 14px;">EU VOU RETOMAR MEU NEGÃCIO</button>
+    </div>
+  </div>
+
+  <div class="progress-bar" id="progress-bar"></div>
+
+  <div class="nav">
+    <button class="nav-btn" id="btn-prev" onclick="navigate(-1)" disabled>â Voltar</button>
+    <span class="slide-counter" id="slide-counter">1 / 8</span>
+    <button class="nav-btn next" id="btn-next" onclick="navigate(1)">AvanÃ§ar â</button>
+  </div>
+
+</div>
+
+<script>
+  const totalSlides = 8;
+  let current = 0;
+
+  function buildProgress() {
+    const bar = document.getElementById('progress-bar');
+    bar.innerHTML = '';
+    for (let i = 0; i < totalSlides; i++) {
+      const d = document.createElement('div');
+      d.className = 'dot' + (i === current ? ' active' : (i < current ? ' done' : ''));
+      bar.appendChild(d);
+    }
+  }
+
+  function navigate(dir) {
+    const slides = document.querySelectorAll('.slide');
+    slides[current].classList.remove('active');
+    current = Math.max(0, Math.min(totalSlides - 1, current + dir));
+    slides[current].classList.add('active');
+    document.getElementById('btn-prev').disabled = current === 0;
+    document.getElementById('btn-next').disabled = current === totalSlides - 1;
+    document.getElementById('slide-counter').textContent = (current + 1) + ' / ' + totalSlides;
+    buildProgress();
+    document.getElementById('ebook-root').scrollTop = 0;
+  }
+
+  buildProgress();
+</script>
